@@ -1,0 +1,51 @@
+(version 1)
+
+# TI RNM0015A reference land pattern has 0.15 mm separation between its
+# distinct IC pads. This exception is pad-to-pad within U13 only; routed
+# copper and every unrelated net retain the 0.20 mm board rule.
+(rule "TPS63070 RNM0015A exact package lands"
+ (condition "A.Type == 'Pad' && B.Type == 'Pad' && A.Reference == 'U13' && B.Reference == 'U13'")
+ (constraint clearance (min 0.15mm)))
+
+# Exact package-land exceptions only.  These do not relax the board-wide
+# 0.20 mm rule.  Production remains gated on a 1:1 JLC controlled-footprint
+# overlay and reel Pin-1/orientation review.
+# The exact LGA is ringed by ground lands. Only the short package-escape
+# necks use the fab's 0.15/0.10 mm capability; all trunks widen to the normal
+# board rule immediately outside the package.
+# JLC04161H-7628 coated model: paired trunk 0.28/0.19 mm. Short
+# connector/ESD escapes retain the existing 0.15 mm minimum pair gap. Allow that
+# clearance only between the matching polarities of each physical USB section;
+# every USB-to-unrelated-net clearance remains at the board-wide 0.20 mm rule.
+(rule "USB90 exact pair gap"
+	(condition "(A.NetName == '/USB_CONN_P' && B.NetName == '/USB_CONN_N') || (A.NetName == '/USB_CONN_N' && B.NetName == '/USB_CONN_P') || (A.NetName == '/USB_MCU_P' && B.NetName == '/USB_MCU_N') || (A.NetName == '/USB_MCU_N' && B.NetName == '/USB_MCU_P')")
+	(constraint clearance (min 0.15mm)))
+
+(rule "MAX98357AETE exact TQFN land clearance"
+	(condition "A.Reference == 'U6' && B.Reference == 'U6'")
+	(constraint clearance (min 0.15mm)))
+
+# C50380973 published package: 0.65 mm locator, signal row 11.715 mm
+# from mouth, locator row 10.59 mm. Exact nearest land clearance 0.2251 mm.
+# Keep supplier lands intact; this package-only 0.22 mm constraint needs
+# manufacturing review. Board-wide hole clearance remains 0.25 mm.
+(rule "C50380973 exact locator-to-land clearance"
+	(condition "A.Reference == 'J1' && B.Reference == 'J1'")
+	(constraint hole_clearance (min 0.22mm)))
+
+# The buck switch node is a reviewed short top-layer connection between U5
+# and L1.  Keep it narrow in area, fixed in width, and free of vias.
+(rule "BUCK_SW fixed width"
+	(condition "A.NetName == '/BUCK_SW'")
+	(constraint track_width (min 0.80mm) (opt 0.80mm) (max 0.80mm))
+	(constraint length (max 3.00mm)))
+
+(rule "BUCK_SW no via"
+	(condition "A.Type == 'Via' && A.NetName == '/BUCK_SW'")
+	(constraint disallow via))
+
+# r06c: UNI-ROYAL 4D02 (4x0402 convex array, KiCad R_Array_Convex_4x0402) adjacent lands are 0.15 mm apart by the
+# package land pattern itself. Exception is pad-to-pad inside RN3 / RN4 only; every trace, via and other part keeps 0.20 mm.
+(rule "4x0402 array exact package lands"
+	(condition "A.Type == 'Pad' && B.Type == 'Pad' && A.Reference == B.Reference && (A.Reference == 'RN3' || A.Reference == 'RN4')")
+	(constraint clearance (min 0.15mm)))

@@ -1,0 +1,15 @@
+(fp_lib_table
+ (version 7)
+	(lib
+		(name "CodingKeyboard")
+		(type "KiCad")
+		(uri "${KIPRJMOD}/CodingKeyboard.pretty")
+		(options "")
+		(descr "Project-local footprints for the Coding Keyboard")
+	)
+
+(lib (name "WT0132P4_Candidate")(type "KiCad")(uri "${KIPRJMOD}/WT0132P4_Candidate.pretty")(options "")(descr "Integration candidate"))
+(lib (name "P4Screen")(type "KiCad")(uri "${KIPRJMOD}/P4Screen.pretty")(options "")(descr "Integration candidate"))
+(lib (name "ESD")(type "KiCad")(uri "${KIPRJMOD}/ESD.pretty")(options "")(descr "Integration candidate"))
+(lib (name "P4Power")(type "KiCad")(uri "${KIPRJMOD}/P4Power.pretty")(options "")(descr "Integration candidate"))
+)

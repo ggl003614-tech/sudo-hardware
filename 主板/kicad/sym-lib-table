@@ -1,0 +1,15 @@
+(sym_lib_table
+ (version 7)
+	(lib
+		(name "CodingKeyboard")
+		(type "KiCad")
+		(uri "${KIPRJMOD}/CodingKeyboard.kicad_sym")
+		(options "")
+		(descr "Project-local exact symbols for the Coding Keyboard")
+	)
+
+(lib (name "WT0132P4_Candidate")(type "KiCad")(uri "${KIPRJMOD}/WT0132P4_Candidate.kicad_sym")(options "")(descr "Integration candidate"))
+(lib (name "P4Screen")(type "KiCad")(uri "${KIPRJMOD}/P4Screen.kicad_sym")(options "")(descr "Integration candidate"))
+(lib (name "P4USB")(type "KiCad")(uri "${KIPRJMOD}/P4USB.kicad_sym")(options "")(descr "Integration candidate"))
+(lib (name "P4Power")(type "KiCad")(uri "${KIPRJMOD}/P4Power.kicad_sym")(options "")(descr "Integration candidate"))
+)
